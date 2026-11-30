@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TinyTest - luyện tiếng Anh qua bài kiểm tra ngắn, từ vựng và ngữ pháp.">
+  <meta name="theme-color" content="#e8f4f2">
+  <title>TinyTest — Học từng chút một</title>
+  <style>
+    :root{
+      --ink:#263b3b; --muted:#718383; --mint:#bfe3dc; --mint-dark:#4e9287;
+      --sky:#dcecf5; --cream:#fbfdfc; --line:#e3eeeb; --white:#fff;
+      --good:#dff3e7; --bad:#fff0ed; --shadow:0 14px 40px rgba(57,101,96,.09);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(145deg,#f2faf8 0%,#f6faff 58%,#fff 100%);color:var(--ink);
+      font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button{font:inherit;cursor:pointer}
+    .wrap{width:min(1080px,calc(100% - 32px));margin:auto}
+    header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:1.25rem;letter-spacing:-.04em}
+    .logo{display:grid;place-items:center;width:39px;height:39px;border-radius:14px;background:var(--mint);color:#28665e;font-size:1.15rem}
+    .top-actions{display:flex;gap:10px;align-items:center}
+    .pill,.btn{border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:#fff;color:var(--ink);font-weight:700}
+    .btn.primary{background:var(--mint-dark);color:white;border-color:var(--mint-dark)}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:36px 0 26px}
+    .eyebrow{color:var(--mint-dark);font-size:.78rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+    h1{font-size:clamp(2.35rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.065em;margin:12px 0 16px}
+    .hero p{color:var(--muted);max-width:590px;font-size:1.08rem;margin:0 0 22px}
+    .hero-art{min-height:230px;border-radius:30px;background:linear-gradient(140deg,#d9eee8,#e3eff8);display:grid;place-items:center;position:relative;overflow:hidden}
+    .hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.5)}
+    .hero-art:before{width:210px;height:210px;right:-35px;top:-75px}
+    .hero-art:after{width:150px;height:150px;left:-50px;bottom:-70px}
+    .book{position:relative;z-index:1;background:#fff;border-radius:18px;padding:25px 30px;box-shadow:var(--shadow);transform:rotate(-5deg);text-align:center}
+    .book .emoji{font-size:3.2rem}.book strong{display:block;font-size:1.2rem}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 30px}
+    .stat{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:18px;padding:15px 17px}
+    .stat b{display:block;font-size:1.35rem}.stat span{color:var(--muted);font-size:.86rem}
+    section{margin:30px 0 48px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
+    h2{font-size:1.55rem;letter-spacing:-.04em;margin:0}
+    .sub{color:var(--muted);margin:4px 0 0}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 7px 24px rgba(57,101,96,.045)}
+    .card-icon{width:48px;height:48px;border-radius:16px;background:var(--sky);display:grid;place-items:center;font-size:1.45rem;margin-bottom:13px}
+    .card:nth-child(2) .card-icon{background:#e5f2e8}.card:nth-child(3) .card-icon{background:#f8edda}
+    .card h3{margin:0 0 5px;font-size:1.08rem}.card p{margin:0 0 15px;color:var(--muted);font-size:.92rem;min-height:44px}
+    .card .btn{width:100%}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow)}
+    .quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}
+    .progress{height:8px;background:#edf4f2;border-radius:99px;overflow:hidden;margin:12px 0 22px}
+    .progress span{display:block;height:100%;width:0;background:var(--mint-dark);transition:width .25s}
+    .question{font-size:1.25rem;font-weight:800;margin:0 0 18px}
+    .answers{display:grid;gap:10px}
+    .answer{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:#fbfdfc;text-align:left;color:var(--ink);transition:.15s}
+    .answer:hover{border-color:#9bcfc5;background:#f3faf8}
+    .answer.selected{border-color:var(--mint-dark);background:#eaf6f3}
+    .answer.correct{border-color:#78b98e;background:var(--good)}
+    .answer.wrong{border-color:#e6a39a;background:var(--bad)}
+    .explain{margin-top:15px;padding:13px 15px;border-radius:14px;background:#f2f8f6;color:#48615d}
+    .quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
+    .hidden{display:none!important}
+    .result{text-align:center;padding:15px 0}
+    .result .score{font-size:3.2rem;font-weight:900;letter-spacing:-.06em;color:var(--mint-dark)}
+    footer{border-top:1px solid var(--line);padding:22px 0 35px;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:20px}.hero-art{min-height:180px}.cards{grid-template-columns:1fr}.card p{min-height:0}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:1.1rem}}
+    @media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.top-actions .pill{padding:8px 11px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><div class="logo">✦</div><span>TinyTest</span></div>
+      <div class="top-actions">
+        <span class="pill" id="levelPill">🌱 Beginner</span>
+        <button class="pill" id="langBtn" aria-label="Switch language">EN</button>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div>
+          <div class="eyebrow" data-vi="HỌC MỘT CHÚT MỖI NGÀY" data-en="A LITTLE LEARNING EVERY DAY">HỌC MỘT CHÚT MỖI NGÀY</div>
+          <h1 data-vi="Tiếng Anh tốt hơn, bắt đầu từ những bước nhỏ." data-en="Better English starts with tiny steps.">Tiếng Anh tốt hơn, bắt đầu từ những bước nhỏ.</h1>
+          <p data-vi="Luyện từ vựng và ngữ pháp qua những bài kiểm tra ngắn. Không áp lực, chỉ cần tiến bộ từng ngày." data-en="Practice vocabulary and grammar with short quizzes. No pressure — just small steps forward.">Luyện từ vựng và ngữ pháp qua những bài kiểm tra ngắn. Không áp lực, chỉ cần tiến bộ từng ngày.</p>
+          <button class="btn primary" onclick="startQuiz('mixed')" data-vi="Làm bài kiểm tra ngay →" data-en="Take a quick test →">Làm bài kiểm tra ngay →</button>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="book"><div class="emoji">📚</div><strong>Tiny steps,<br>big progress.</strong>✧</div></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b id="testsCount">0</b><span data-vi="Bài đã hoàn thành" data-en="Tests completed">Bài đã hoàn thành</span></div>
+        <div class="stat"><b id="bestScore">—</b><span data-vi="Điểm cao nhất" data-en="Best score">Điểm cao nhất</span></div>
+        <div class="stat"><b>5–7 <small>min</small></b><span data-vi="Mỗi lần luyện tập" data-en="Per practice session">Mỗi lần luyện tập</span></div>
+      </div>
+
+      <section id="courses">
+        <div class="section-head"><div><h2 data-vi="Chọn một chủ đề" data-en="Choose a topic">Chọn một chủ đề</h2><p class="sub" data-vi="Bắt đầu với bài ngắn phù hợp cho người mới." data-en="Start with a short quiz made for beginners.">Bắt đầu với bài ngắn phù hợp cho người mới.</p></div></div>
+        <div class="cards">
+          <article class="card"><div class="card-icon">🔤</div><h3 data-vi="Từ vựng cơ bản" data-en="Basic vocabulary">Từ vựng cơ bản</h3><p data-vi="Những từ quen thuộc trong cuộc sống hằng ngày." data-en="Useful words for everyday life.">Những từ quen thuộc trong cuộc sống hằng ngày.</p><button class="btn" onclick="startQuiz('vocab')" data-vi="Bắt đầu · 5 câu" data-en="Start · 5 questions">Bắt đầu · 5 câu</button></article>
+          <article class="card"><div class="card-icon">🧩</div><h3 data-vi="Ngữ pháp cơ bản" data-en="Basic grammar">Ngữ pháp cơ bản</h3><p data-vi="Luyện động từ to be, hiện tại đơn và câu đơn." data-en="Practice to be, present simple and simple sentences.">Luyện động từ to be, hiện tại đơn và câu đơn.</p><button class="btn" onclick="startQuiz('grammar')" data-vi="Bắt đầu · 5 câu" data-en="Start · 5 questions">Bắt đầu · 5 câu</button></article>
+          <article class="card"><div class="card-icon">🌼</div><h3 data-vi="Kiểm tra tổng hợp" data-en="Mixed practice">Kiểm tra tổng hợp</h3><p data-vi="Kết hợp từ vựng và ngữ pháp ở mức cơ bản." data-en="A little bit of vocabulary and grammar together.">Kết hợp từ vựng và ngữ pháp ở mức cơ bản.</p><button class="btn" onclick="startQuiz('mixed')" data-vi="Bắt đầu · 5 câu" data-en="Start · 5 questions">Bắt đầu · 5 câu</button></article>
+        </div>
+      </section>
+
+      <section id="quizSection" class="hidden">
+        <div class="section-head"><div><h2 data-vi="Góc luyện tập" data-en="Practice room">Góc luyện tập</h2><p class="sub" id="quizSubtitle">TinyTest · Beginner</p></div><button class="pill" onclick="closeQuiz()" data-vi="Đóng ✕" data-en="Close ✕">Đóng ✕</button></div>
+        <div class="panel" id="quizPanel">
+          <div class="quiz-top"><strong id="questionCount">Câu 1/5</strong><span id="liveScore">0 điểm</span></div>
+          <div class="progress"><span id="progressBar"></span></div>
+          <p class="question" id="questionText"></p>
+          <div class="answers" id="answers"></div>
+          <div id="explanation" class="explain hidden"></div>
+          <div class="quiz-actions"><span id="feedback" class="sub" aria-live="polite"></span><button class="btn primary" id="nextBtn" disabled data-vi="Kiểm tra đáp án" data-en="Check answer">Kiểm tra đáp án</button></div>
+        </div>
+        <div class="panel result hidden" id="resultPanel">
+          <div style="font-size:2.4rem">🎉</div><h2 data-vi="Bạn đã hoàn thành!" data-en="You did it!">Bạn đã hoàn thành!</h2>
+          <div class="score" id="finalScore">0/5</div><p id="resultMessage"></p>
+          <button class="btn primary" onclick="startQuiz(currentType)" data-vi="Làm lại bài này" data-en="Try this quiz again">Làm lại bài này</button>
+          <button class="btn" onclick="closeQuiz()" data-vi="Về trang chủ" data-en="Back to home">Về trang chủ</button>
+        </div>
+      </section>
+    </main>
+    <footer><span>© <span id="year"></span> TinyTest · Learn at your own pace.</span><span data-vi="Phiên bản thử nghiệm · Nội dung đang được cập nhật" data-en="Beta version · Content is being updated">Phiên bản thử nghiệm · Nội dung đang được cập nhật</span></footer>
+  </div>
+
+<script>
+const bank = {
+  vocab: [
+    {q:"What is the meaning of “apple”?",opts:["Quả táo","Quả cam","Quả chuối","Quả nho"],a:0,e:"Apple nghĩa là quả táo."},
+    {q:"Choose the word for “trường học”.",opts:["Hospital","School","Market","Kitchen"],a:1,e:"School nghĩa là trường học."},
+    {q:"“Beautiful” means…",opts:["Buồn","Nhanh","Xinh đẹp","Đắt"],a:2,e:"Beautiful nghĩa là xinh đẹp."},
+    {q:"Which word means “nước”?",opts:["Bread","Water","Rice","Milk"],a:1,e:"Water nghĩa là nước."},
+    {q:"Choose the opposite of “big”.",opts:["Small","Tall","Long","Short"],a:0,e:"Small là nhỏ, trái nghĩa với big (to/lớn)."}
+  ],
+  grammar: [
+    {q:"I ___ a student.",opts:["am","is","are","be"],a:0,e:"Với chủ ngữ I, ta dùng am."},
+    {q:"She ___ to school every day.",opts:["go","goes","going","gone"],a:1,e:"Hiện tại đơn: She + động từ thêm -s/-es."},
+    {q:"They ___ happy.",opts:["is","am","are","be"],a:2,e:"Với chủ ngữ số nhiều They, ta dùng are."},
+    {q:"Choose the correct sentence.",opts:["He like music.","He likes music.","He liking music.","He is like music."],a:1,e:"He là ngôi thứ ba số ít nên động từ like thêm -s."},
+    {q:"There ___ two books on the table.",opts:["is","am","are","be"],a:2,e:"Two books là số nhiều, dùng there are."}
+  ],
+  mixed: [
+    {q:"What does “morning” mean?",opts:["Buổi tối","Buổi sáng","Buổi chiều","Nửa đêm"],a:1,e:"Morning nghĩa là buổi sáng."},
+    {q:"My brother ___ 12 years old.",opts:["am","are","is","be"],a:2,e:"My brother là chủ ngữ số ít, dùng is."},
+    {q:"Choose the word for “con mèo”.",opts:["Dog","Bird","Fish","Cat"],a:3,e:"Cat nghĩa là con mèo."},
+    {q:"We ___ English on Mondays.",opts:["study","studies","studying","is study"],a:0,e:"We đi với động từ nguyên mẫu trong hiện tại đơn."},
+    {q:"“Thank you” means…",opts:["Xin lỗi","Cảm ơn","Tạm biệt","Xin chào"],a:1,e:"Thank you nghĩa là cảm ơn."}
+  ]
+};
+let currentType="mixed", questions=[], index=0, score=0, chosen=null, checked=false, lang="vi";
+const $=id=>document.getElementById(id);
+function t(vi,en){return lang==="vi"?vi:en}
+function updateStats(){
+ const data=JSON.parse(localStorage.getItem("tinytest_stats")||'{"tests":0,"best":0}');
+ $("testsCount").textContent=data.tests; $("bestScore").textContent=data.tests?data.best+"/5":"—";
+}
+function startQuiz(type){
+ currentType=type; questions=bank[type]; index=0; score=0; chosen=null; checked=false;
+ $("quizSection").classList.remove("hidden"); $("quizPanel").classList.remove("hidden"); $("resultPanel").classList.add("hidden");
+ $("quizSubtitle").textContent=({vocab:t("Từ vựng cơ bản","Basic vocabulary"),grammar:t("Ngữ pháp cơ bản","Basic grammar"),mixed:t("Kiểm tra tổng hợp","Mixed practice")})[type];
+ $("quizSection").scrollIntoView({behavior:"smooth"}); renderQuestion();
+}
+function renderQuestion(){
+ const q=questions[index]; chosen=null; checked=false;
+ $("questionCount").textContent=t(`Câu ${index+1}/${questions.length}`,`Question ${index+1}/${questions.length}`);
+ $("liveScore").textContent=t(`${score} điểm`,`${score} points`);
+ $("progressBar").style.width=(index/questions.length*100)+"%";
+ $("questionText").textContent=q.q; $("answers").innerHTML="";
+ q.opts.forEach((option,i)=>{
+   const b=document.createElement("button"); b.className="answer"; b.textContent=String.fromCharCode(65+i)+". "+option;
+   b.onclick=()=>{if(checked)return;chosen=i;document.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("nextBtn").disabled=false;};
+   $("answers").appendChild(b);
+ });
+ $("explanation").classList.add("hidden"); $("feedback").textContent="";
+ $("nextBtn").textContent=t("Kiểm tra đáp án","Check answer"); $("nextBtn").disabled=true;
+ $("nextBtn").onclick=advance;
+}
+function advance(){
+ if(!checked){
+   if(chosen===null)return; checked=true; const q=questions[index]; const buttons=[...document.querySelectorAll(".answer")];
+   buttons[q.a].classList.add("correct");
+   if(chosen===q.a){score++;$("feedback").textContent=t("Chính xác! ✨","Correct! ✨");}
+   else{buttons[chosen].classList.add("wrong");$("feedback").textContent=t("Chưa đúng, cố lên nhé!","Not quite — keep going!");}
+   $("explanation").textContent=t("Giải thích: "+q.e,"Explanation: "+q.e); $("explanation").classList.remove("hidden");
+   $("liveScore").textContent=t(`${score} điểm`,`${score} points`);
+   $("nextBtn").textContent=index===questions.length-1?t("Xem kết quả","See results"):t("Câu tiếp theo →","Next question →");
+ }else{
+   index++; if(index<questions.length)renderQuestion(); else showResult();
+ }
+}
+function showResult(){
+ $("quizPanel").classList.add("hidden"); $("resultPanel").classList.remove("hidden");
+ $("progressBar").style.width="100%"; $("finalScore").textContent=score+"/"+questions.length;
+ $("resultMessage").textContent=score>=4?t("Rất tốt! Em đang tiến bộ đấy.","Great work! You're making progress."):score>=2?t("Khá lắm! Ôn lại phần giải thích rồi thử lại nhé.","Good effort! Review the explanations and try again."):t("Đừng nản nhé. Học từng chút một sẽ tạo nên khác biệt.","Don't give up. Small steps make a difference.");
+ const data=JSON.parse(localStorage.getItem("tinytest_stats")||'{"tests":0,"best":0}');data.tests++;data.best=Math.max(data.best,score);localStorage.setItem("tinytest_stats",JSON.stringify(data));updateStats();
+}
+function closeQuiz(){$("quizSection").classList.add("hidden");$("courses").scrollIntoView({behavior:"smooth"});}
+function setLang(next){
+ lang=next;document.documentElement.lang=lang;
+ document.querySelectorAll("[data-vi]").forEach(el=>el.textContent=el.dataset[lang]);
+ $("langBtn").textContent=lang==="vi"?"EN":"VI";
+ $("levelPill").textContent=lang==="vi"?"🌱 Cơ bản":"🌱 Beginner";
+ if(!$("quizSection").classList.contains("hidden")&&!$("quizPanel").classList.contains("hidden"))renderQuestion();
+}
+$("langBtn").onclick=()=>setLang(lang==="vi"?"en":"vi");
+$("year").textContent=new Date().getFullYear();updateStats();
+</script>
+</body>
+</html>
