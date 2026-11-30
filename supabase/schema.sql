@@ -112,7 +112,7 @@ using (student_id = auth.uid() or exists(select 1 from public.classes c where c.
 create policy "student join class" on public.class_members for insert to authenticated
 with check (student_id = auth.uid() and exists(select 1 from public.profiles p where p.id = auth.uid() and p.status = 'approved' and p.role = 'student'));
 create policy "tests read published in class" on public.tests for select to authenticated
-using (is_published and (class_id is null or exists(select 1 from public.class_members m where m.class_id = tests.class_id and m.student_id = auth.uid())) or created_by = auth.uid() or public.is_teacher_or_admin());
+using ((exists(select 1 from public.profiles p where p.id = auth.uid() and p.status = 'approved') and is_published and (class_id is null or exists(select 1 from public.class_members m where m.class_id = tests.class_id and m.student_id = auth.uid()))) or created_by = auth.uid() or public.is_teacher_or_admin());
 create policy "teacher manage tests" on public.tests for all to authenticated
 using (created_by = auth.uid() or public.is_teacher_or_admin())
 with check (created_by = auth.uid() or public.is_teacher_or_admin());
