@@ -203,7 +203,7 @@ function closeSection(id){$(id).classList.add('hidden');$('courses').scrollIntoV
 let builderCurrent=null,builderDone=0;
 function builderSaved(){return JSON.parse(localStorage.getItem('tinytest_saved_words')||'{}')}
 function builderReview(){return JSON.parse(localStorage.getItem('tinytest_review_words')||'{}')}
-function builderNormalize(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim()}
+function builderNormalize(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
 function nextBuilderWord(){
  const saved=builderSaved(),review=builderReview();
  const pool=words.filter(w=>w[4]===level&&!saved[w[0]]&&!review[w[0]]);
