@@ -239,6 +239,62 @@ const extraWords=[
 const words=[
 ['apple','quả táo','I eat an apple every day.','daily','beginner'],['usually','thường xuyên','I usually walk to school.','daily','beginner'],['breakfast','bữa sáng','Breakfast is my favourite meal.','daily','beginner'],['friendly','thân thiện','Our new neighbour is friendly.','feelings','beginner'],['quiet','yên tĩnh','The library is quiet.','school','beginner'],['improve','cải thiện','I want to improve my English.','ideas','beginner'],['reliable','đáng tin cậy','She is a reliable friend.','feelings','intermediate'],['postpone','trì hoãn','We had to postpone the meeting.','school','intermediate'],['environment','môi trường','We should protect the environment.','ideas','intermediate'],['solution','giải pháp','We need a practical solution.','ideas','intermediate'],['generous','hào phóng','It was generous of him to help.','feelings','intermediate'],['significant','đáng kể','The project made significant progress.','ideas','intermediate'],['ambiguous','mơ hồ','The instruction was ambiguous.','ideas','advanced'],['mitigate','giảm nhẹ','Trees can mitigate the effects of heat.','ideas','advanced'],['plausible','hợp lý','That sounds like a plausible explanation.','ideas','advanced'],['inevitable','không thể tránh khỏi','Change is sometimes inevitable.','ideas','advanced'],['scrutinize','xem xét kỹ','Researchers scrutinize the evidence.','school','advanced'],['resilient','kiên cường','A resilient person learns from setbacks.','feelings','advanced'],['borrow','mượn','May I borrow your pen?','school','beginner'],['careful','cẩn thận','Be careful when crossing the road.','daily','beginner'],['crowded','đông đúc','The bus is crowded today.','daily','intermediate'],['achievement','thành tựu','Finishing the project was an achievement.','school','intermediate'],['perspective','góc nhìn','Try to see it from her perspective.','ideas','advanced'],['substantiate','chứng minh','The writer substantiated the claim with data.','school','advanced']];
 words.push(...extraWords);
+
+const sourcedQuestionBatch={
+beginner:{
+vocab:[
+{q:'“Afraid” means…',o:['Sợ hãi','Tự hào','Khỏe mạnh','Buồn ngủ'],a:0,e:'Afraid = sợ; từ thông dụng ở trình độ A1.'},
+{q:'Which word means “địa chỉ”?',o:['Address','Advice','Airport','Activity'],a:0,e:'Address = địa chỉ; chú ý phân biệt với advice.'},
+{q:'A “borrowed” book is a book you…',o:['Give away','Take and plan to return','Buy every day','Write yourself'],a:1,e:'Borrow = mượn và thường sẽ trả lại.'}
+],
+grammar:[
+{q:'There ___ some milk in the fridge.',o:['are','is','be','were'],a:1,e:'Milk là danh từ không đếm được → there is.'},
+{q:'My brother usually ___ his homework after dinner.',o:['do','does','doing','is do'],a:1,e:'Chủ ngữ ngôi thứ ba số ít ở hiện tại đơn: does.'},
+{q:'We have lived here ___ 2020.',o:['for','since','during','from'],a:1,e:'Since đi với mốc thời gian bắt đầu.'}
+],
+mixed:[
+{q:'Choose the best reply: “Would you like some tea?”',o:['Yes, please.','I am fifteen.','At the station.','It is Monday.'],a:0,e:'Would you like…? dùng để mời; Yes, please là câu đáp phù hợp.'},
+{q:'The opposite of “early” is…',o:['Fast','Late','Near','Short'],a:1,e:'Late = muộn, trái nghĩa với early.'},
+{q:'Read: “Linh takes the bus because it is cheaper than a taxi.” Why does Linh take the bus?',o:['It is cheaper','It is faster','She cannot walk','It is newer'],a:0,e:'Thông tin nằm trực tiếp trong because-clause.'}
+]
+},
+intermediate:{
+vocab:[
+{q:'“Accurate” is closest in meaning to…',o:['Precise','Temporary','普通','Uncertain'],a:0,e:'Accurate = chính xác; precise là từ gần nghĩa.'},
+{q:'To “maintain” something means to…',o:['Keep it in good condition','Throw it away','Make it disappear','Avoid looking at it'],a:0,e:'Maintain = duy trì hoặc bảo dưỡng.'},
+{q:'A “consequence” is…',o:['A result of an action','A personal hobby','A type of equipment','A short greeting'],a:0,e:'Consequence = kết quả/hậu quả của một hành động.'}
+],
+grammar:[
+{q:'If she ___ earlier, she would not miss the bus.',o:['leaves','left','will leave','has left'],a:1,e:'Điều kiện loại 2: If + quá khứ đơn, would + V.'},
+{q:'The documents ___ before the meeting began.',o:['had been checked','have checked','were checking','are checked'],a:0,e:'Hành động bị động hoàn tất trước một mốc quá khứ → past perfect passive.'},
+{q:'He suggested ___ the problem together.',o:['to solve','solve','solving','solved'],a:2,e:'Suggest + V-ing khi đề xuất một hành động.'}
+],
+mixed:[
+{q:'Choose the best connector: “The task was difficult; ___, the team completed it on time.”',o:['nevertheless','because','for example','unless'],a:0,e:'Nevertheless diễn tả sự tương phản.'},
+{q:'“Although the weather was cold, they continued the trip.” This means…',o:['They stopped because it was cold','They continued despite the cold weather','The weather became warm','They cancelled the trip'],a:1,e:'Although giới thiệu mệnh đề nhượng bộ.'},
+{q:'Which sentence is most appropriate in a formal email?',o:['Hey, send me the file.','Could you please send me the file?','Gimme the file now.','You must send file.'],a:1,e:'Could you please…? là cách yêu cầu lịch sự, phù hợp văn phong trang trọng.'}
+]
+},
+advanced:{
+vocab:[
+{q:'“Undermine” most nearly means…',o:['Weaken gradually','Support strongly','Explain clearly','Measure precisely'],a:0,e:'Undermine = làm suy yếu, thường theo cách từ từ hoặc kín đáo.'},
+{q:'A “coherent” argument is…',o:['Logical and well connected','Very emotional','Extremely brief','Difficult to hear'],a:0,e:'Coherent = mạch lạc, có liên kết logic.'},
+{q:'“Feasible” means…',o:['Possible and practical','Entirely imaginary','Morally wrong','Already completed'],a:0,e:'Feasible = khả thi, có thể thực hiện được.'}
+],
+grammar:[
+{q:'Not only ___ the proposal, but she also explained its benefits.',o:['she supported','did she support','she did support','supported she'],a:1,e:'Not only đứng đầu câu → đảo trợ động từ: did + subject + verb.'},
+{q:'If the data ___ more carefully, the error might have been detected.',o:['were examined','had been examined','examined','has examined'],a:1,e:'Điều kiện loại 3 bị động ở mệnh đề if: had been + V3.'},
+{q:'The committee recommended that the plan ___ revised.',o:['is','was','be','being'],a:2,e:'Recommend that + subjunctive: động từ nguyên mẫu be.'}
+],
+mixed:[
+{q:'The evidence is inconclusive; the claim should therefore be treated as…',o:['Tentative','Certain','Irrelevant','Obsolete'],a:0,e:'Inconclusive evidence chưa đưa ra kết luận chắc chắn; tentative = tạm thời/chưa chắc chắn.'},
+{q:'Choose the sentence with the clearest qualification.',o:['This always causes the problem.','This may contribute to the problem.','This proves every case.','This cannot ever change.'],a:1,e:'May contribute diễn đạt mức độ thận trọng, không khẳng định quá mức.'},
+{q:'“Despite having limited resources, the researchers completed the study.” The phrase “despite having…” expresses…',o:['Concession','Purpose','Result','Time sequence'],a:0,e:'Despite + V-ing diễn tả sự nhượng bộ.'}
+]
+}
+};
+for(const lv of Object.keys(sourcedQuestionBatch))for(const ty of Object.keys(sourcedQuestionBatch[lv]))bank[lv][ty].push(...sourcedQuestionBatch[lv][ty]);
+
 const prompts=[
 {title:'My daily routine',vi:'Viết 80–100 từ về một ngày thường của em. Dùng thì hiện tại đơn và các từ nối như first, then, finally.',en:'Write 80–100 words about a typical day. Use the present simple and connectors such as first, then and finally.',guide:'Gợi ý: morning routine → school/study → evening activities → feeling.'},
 {title:'A person I admire',vi:'Viết 100–120 từ về một người em ngưỡng mộ. Nêu lý do và một ví dụ cụ thể.',en:'Write 100–120 words about a person you admire. Explain why and give one specific example.',guide:'Gợi ý: giới thiệu người đó → phẩm chất → ví dụ → điều em học được.'},
