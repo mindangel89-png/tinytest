@@ -1,211 +1,124 @@
 <!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TinyTest - luyện tiếng Anh qua bài kiểm tra ngắn, từ vựng và ngữ pháp.">
-  <meta name="theme-color" content="#e8f4f2">
-  <title>TinyTest — Học từng chút một</title>
-  <style>
-    :root{
-      --ink:#263b3b; --muted:#718383; --mint:#bfe3dc; --mint-dark:#4e9287;
-      --sky:#dcecf5; --cream:#fbfdfc; --line:#e3eeeb; --white:#fff;
-      --good:#dff3e7; --bad:#fff0ed; --shadow:0 14px 40px rgba(57,101,96,.09);
-    }
-    *{box-sizing:border-box}
-    body{margin:0;background:linear-gradient(145deg,#f2faf8 0%,#f6faff 58%,#fff 100%);color:var(--ink);
-      font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    button{font:inherit;cursor:pointer}
-    .wrap{width:min(1080px,calc(100% - 32px));margin:auto}
-    header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:1.25rem;letter-spacing:-.04em}
-    .logo{display:grid;place-items:center;width:39px;height:39px;border-radius:14px;background:var(--mint);color:#28665e;font-size:1.15rem}
-    .top-actions{display:flex;gap:10px;align-items:center}
-    .pill,.btn{border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:#fff;color:var(--ink);font-weight:700}
-    .btn.primary{background:var(--mint-dark);color:white;border-color:var(--mint-dark)}
-    .btn:disabled{opacity:.45;cursor:not-allowed}
-    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:36px 0 26px}
-    .eyebrow{color:var(--mint-dark);font-size:.78rem;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
-    h1{font-size:clamp(2.35rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.065em;margin:12px 0 16px}
-    .hero p{color:var(--muted);max-width:590px;font-size:1.08rem;margin:0 0 22px}
-    .hero-art{min-height:230px;border-radius:30px;background:linear-gradient(140deg,#d9eee8,#e3eff8);display:grid;place-items:center;position:relative;overflow:hidden}
-    .hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.5)}
-    .hero-art:before{width:210px;height:210px;right:-35px;top:-75px}
-    .hero-art:after{width:150px;height:150px;left:-50px;bottom:-70px}
-    .book{position:relative;z-index:1;background:#fff;border-radius:18px;padding:25px 30px;box-shadow:var(--shadow);transform:rotate(-5deg);text-align:center}
-    .book .emoji{font-size:3.2rem}.book strong{display:block;font-size:1.2rem}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 30px}
-    .stat{background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:18px;padding:15px 17px}
-    .stat b{display:block;font-size:1.35rem}.stat span{color:var(--muted);font-size:.86rem}
-    section{margin:30px 0 48px}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:16px}
-    h2{font-size:1.55rem;letter-spacing:-.04em;margin:0}
-    .sub{color:var(--muted);margin:4px 0 0}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 7px 24px rgba(57,101,96,.045)}
-    .card-icon{width:48px;height:48px;border-radius:16px;background:var(--sky);display:grid;place-items:center;font-size:1.45rem;margin-bottom:13px}
-    .card:nth-child(2) .card-icon{background:#e5f2e8}.card:nth-child(3) .card-icon{background:#f8edda}
-    .card h3{margin:0 0 5px;font-size:1.08rem}.card p{margin:0 0 15px;color:var(--muted);font-size:.92rem;min-height:44px}
-    .card .btn{width:100%}
-    .panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:var(--shadow)}
-    .quiz-top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}
-    .progress{height:8px;background:#edf4f2;border-radius:99px;overflow:hidden;margin:12px 0 22px}
-    .progress span{display:block;height:100%;width:0;background:var(--mint-dark);transition:width .25s}
-    .question{font-size:1.25rem;font-weight:800;margin:0 0 18px}
-    .answers{display:grid;gap:10px}
-    .answer{border:1px solid var(--line);border-radius:14px;padding:13px 15px;background:#fbfdfc;text-align:left;color:var(--ink);transition:.15s}
-    .answer:hover{border-color:#9bcfc5;background:#f3faf8}
-    .answer.selected{border-color:var(--mint-dark);background:#eaf6f3}
-    .answer.correct{border-color:#78b98e;background:var(--good)}
-    .answer.wrong{border-color:#e6a39a;background:var(--bad)}
-    .explain{margin-top:15px;padding:13px 15px;border-radius:14px;background:#f2f8f6;color:#48615d}
-    .quiz-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
-    .hidden{display:none!important}
-    .result{text-align:center;padding:15px 0}
-    .result .score{font-size:3.2rem;font-weight:900;letter-spacing:-.06em;color:var(--mint-dark)}
-    footer{border-top:1px solid var(--line);padding:22px 0 35px;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:20px}.hero-art{min-height:180px}.cards{grid-template-columns:1fr}.card p{min-height:0}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:1.1rem}}
-    @media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.top-actions .pill{padding:8px 11px}}
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <header>
-      <div class="brand"><div class="logo">✦</div><span>TinyTest</span></div>
-      <div class="top-actions">
-        <span class="pill" id="levelPill">🌱 Beginner</span>
-        <button class="pill" id="langBtn" aria-label="Switch language">EN</button>
-      </div>
-    </header>
-
-    <main>
-      <div class="hero">
-        <div>
-          <div class="eyebrow" data-vi="HỌC MỘT CHÚT MỖI NGÀY" data-en="A LITTLE LEARNING EVERY DAY">HỌC MỘT CHÚT MỖI NGÀY</div>
-          <h1 data-vi="Tiếng Anh tốt hơn, bắt đầu từ những bước nhỏ." data-en="Better English starts with tiny steps.">Tiếng Anh tốt hơn, bắt đầu từ những bước nhỏ.</h1>
-          <p data-vi="Luyện từ vựng và ngữ pháp qua những bài kiểm tra ngắn. Không áp lực, chỉ cần tiến bộ từng ngày." data-en="Practice vocabulary and grammar with short quizzes. No pressure — just small steps forward.">Luyện từ vựng và ngữ pháp qua những bài kiểm tra ngắn. Không áp lực, chỉ cần tiến bộ từng ngày.</p>
-          <button class="btn primary" onclick="startQuiz('mixed')" data-vi="Làm bài kiểm tra ngay →" data-en="Take a quick test →">Làm bài kiểm tra ngay →</button>
-        </div>
-        <div class="hero-art" aria-hidden="true"><div class="book"><div class="emoji">📚</div><strong>Tiny steps,<br>big progress.</strong>✧</div></div>
-      </div>
-
-      <div class="stats">
-        <div class="stat"><b id="testsCount">0</b><span data-vi="Bài đã hoàn thành" data-en="Tests completed">Bài đã hoàn thành</span></div>
-        <div class="stat"><b id="bestScore">—</b><span data-vi="Điểm cao nhất" data-en="Best score">Điểm cao nhất</span></div>
-        <div class="stat"><b>5–7 <small>min</small></b><span data-vi="Mỗi lần luyện tập" data-en="Per practice session">Mỗi lần luyện tập</span></div>
-      </div>
-
-      <section id="courses">
-        <div class="section-head"><div><h2 data-vi="Chọn một chủ đề" data-en="Choose a topic">Chọn một chủ đề</h2><p class="sub" data-vi="Bắt đầu với bài ngắn phù hợp cho người mới." data-en="Start with a short quiz made for beginners.">Bắt đầu với bài ngắn phù hợp cho người mới.</p></div></div>
-        <div class="cards">
-          <article class="card"><div class="card-icon">🔤</div><h3 data-vi="Từ vựng cơ bản" data-en="Basic vocabulary">Từ vựng cơ bản</h3><p data-vi="Những từ quen thuộc trong cuộc sống hằng ngày." data-en="Useful words for everyday life.">Những từ quen thuộc trong cuộc sống hằng ngày.</p><button class="btn" onclick="startQuiz('vocab')" data-vi="Bắt đầu · 5 câu" data-en="Start · 5 questions">Bắt đầu · 5 câu</button></article>
-          <article class="card"><div class="card-icon">🧩</div><h3 data-vi="Ngữ pháp cơ bản" data-en="Basic grammar">Ngữ pháp cơ bản</h3><p data-vi="Luyện động từ to be, hiện tại đơn và câu đơn." data-en="Practice to be, present simple and simple sentences.">Luyện động từ to be, hiện tại đơn và câu đơn.</p><button class="btn" onclick="startQuiz('grammar')" data-vi="Bắt đầu · 5 câu" data-en="Start · 5 questions">Bắt đầu · 5 câu</button></article>
-          <article class="card"><div class="card-icon">🌼</div><h3 data-vi="Kiểm tra tổng hợp" data-en="Mixed practice">Kiểm tra tổng hợp</h3><p data-vi="Kết hợp từ vựng và ngữ pháp ở mức cơ bản." data-en="A little bit of vocabulary and grammar together.">Kết hợp từ vựng và ngữ pháp ở mức cơ bản.</p><button class="btn" onclick="startQuiz('mixed')" data-vi="Bắt đầu · 5 câu" data-en="Start · 5 questions">Bắt đầu · 5 câu</button></article>
-        </div>
-      </section>
-
-      <section id="quizSection" class="hidden">
-        <div class="section-head"><div><h2 data-vi="Góc luyện tập" data-en="Practice room">Góc luyện tập</h2><p class="sub" id="quizSubtitle">TinyTest · Beginner</p></div><button class="pill" onclick="closeQuiz()" data-vi="Đóng ✕" data-en="Close ✕">Đóng ✕</button></div>
-        <div class="panel" id="quizPanel">
-          <div class="quiz-top"><strong id="questionCount">Câu 1/5</strong><span id="liveScore">0 điểm</span></div>
-          <div class="progress"><span id="progressBar"></span></div>
-          <p class="question" id="questionText"></p>
-          <div class="answers" id="answers"></div>
-          <div id="explanation" class="explain hidden"></div>
-          <div class="quiz-actions"><span id="feedback" class="sub" aria-live="polite"></span><button class="btn primary" id="nextBtn" disabled data-vi="Kiểm tra đáp án" data-en="Check answer">Kiểm tra đáp án</button></div>
-        </div>
-        <div class="panel result hidden" id="resultPanel">
-          <div style="font-size:2.4rem">🎉</div><h2 data-vi="Bạn đã hoàn thành!" data-en="You did it!">Bạn đã hoàn thành!</h2>
-          <div class="score" id="finalScore">0/5</div><p id="resultMessage"></p>
-          <button class="btn primary" onclick="startQuiz(currentType)" data-vi="Làm lại bài này" data-en="Try this quiz again">Làm lại bài này</button>
-          <button class="btn" onclick="closeQuiz()" data-vi="Về trang chủ" data-en="Back to home">Về trang chủ</button>
-        </div>
-      </section>
-    </main>
-    <footer><span>© <span id="year"></span> TinyTest · Learn at your own pace.</span><span data-vi="Phiên bản thử nghiệm · Nội dung đang được cập nhật" data-en="Beta version · Content is being updated">Phiên bản thử nghiệm · Nội dung đang được cập nhật</span></footer>
-  </div>
-
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TinyTest - luyện tiếng Anh từ cơ bản đến nâng cao, học từ vựng và luyện viết.">
+<meta name="theme-color" content="#e8f4f2"><title>TinyTest — Học từng chút một</title>
+<style>
+:root{--ink:#263b3b;--muted:#718383;--mint:#bfe3dc;--dark:#4e9287;--sky:#dcecf5;--line:#e3eeeb;--white:#fff;--good:#e4f5e9;--bad:#fff0ed;--shadow:0 14px 40px rgba(57,101,96,.08)}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#f2faf8,#f6faff 60%,#fff);color:var(--ink);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{width:min(1080px,calc(100% - 32px));margin:auto}header{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-size:1.35rem;font-weight:850;letter-spacing:-.04em}.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--mint);color:#28665e}.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.pill,.btn{border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:white;color:var(--ink);font-weight:700}.btn.primary{background:var(--dark);border-color:var(--dark);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:32px 0 22px}.eyebrow{color:var(--dark);font-size:.78rem;font-weight:850;letter-spacing:.12em}h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.05;letter-spacing:-.06em;margin:12px 0 16px}.hero p,.sub{color:var(--muted)}.hero p{font-size:1.08rem;max-width:590px}.art{min-height:230px;border-radius:30px;background:linear-gradient(140deg,#d9eee8,#e3eff8);display:grid;place-items:center}.book{background:#fff;border-radius:18px;padding:24px 30px;box-shadow:var(--shadow);transform:rotate(-4deg);text-align:center}.book b{display:block;font-size:1.2rem}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 32px}.stat,.card,.panel{background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:20px;padding:17px}.stat b{display:block;font-size:1.35rem}.stat span{color:var(--muted);font-size:.88rem}section{margin:34px 0 48px}.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:16px}h2{margin:0;font-size:1.55rem;letter-spacing:-.04em}h3{margin:0 0 6px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{padding:20px;box-shadow:0 7px 24px rgba(57,101,96,.04)}.card p{color:var(--muted);min-height:44px;margin:0 0 14px}.card .btn{width:100%}.ico{font-size:1.8rem;margin-bottom:8px}.panel{padding:clamp(18px,4vw,28px);box-shadow:var(--shadow)}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.field{border:1px solid var(--line);border-radius:13px;padding:10px 12px;background:white;color:var(--ink)}.progress{height:8px;background:#edf4f2;border-radius:99px;overflow:hidden;margin:14px 0 22px}.progress span{display:block;height:100%;background:var(--dark);width:0;transition:width .2s}.question{font-size:1.25rem;font-weight:800;margin:0 0 16px}.answers{display:grid;gap:9px}.answer{border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:#fbfdfc;text-align:left;color:var(--ink)}.answer.selected{border-color:var(--dark);background:#eaf6f3}.answer.correct{background:var(--good);border-color:#78b98e}.answer.wrong{background:var(--bad);border-color:#e6a39a}.explain{padding:12px 14px;border-radius:13px;background:#f2f8f6;margin-top:14px;color:#48615d}.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}.hidden{display:none!important}.result{text-align:center}.score{font-size:3rem;font-weight:900;color:var(--dark)}.word-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.word{border:1px solid var(--line);border-radius:14px;padding:13px;background:white}.word b{display:block}.word small{color:var(--muted)}.word .meaning{margin-top:5px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 16px}.toolbar input{flex:1;min-width:180px}.writing-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.writing-grid .panel{box-shadow:none}.writing-area{width:100%;min-height:220px;resize:vertical;border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--ink);background:#fbfdfc}.hint{background:#f1f8f6;border-radius:14px;padding:14px;margin:10px 0}.checklist{display:grid;gap:8px;margin:12px 0}.checklist label{display:flex;gap:9px;align-items:flex-start}.notice{font-size:.9rem;color:var(--muted)}footer{border-top:1px solid var(--line);padding:22px 0 35px;color:var(--muted);font-size:.88rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:16px}.art{min-height:170px}.cards{grid-template-columns:1fr}.card p{min-height:0}.word-grid{grid-template-columns:repeat(2,1fr)}.writing-grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}}@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}.word-grid{grid-template-columns:1fr 1fr}.top .pill{padding:8px 10px}}
+</style></head>
+<body><div class="wrap">
+<header><div class="brand"><div class="logo">✦</div><span>TinyTest</span></div><div class="top"><span class="pill" id="levelBadge">🌱 Beginner</span><button class="pill" id="langBtn">EN</button></div></header>
+<main>
+<div class="hero"><div><div class="eyebrow" data-vi="HỌC MỘT CHÚT MỖI NGÀY" data-en="A LITTLE LEARNING EVERY DAY">HỌC MỘT CHÚT MỖI NGÀY</div><h1 data-vi="Tiếng Anh tốt hơn, bắt đầu từ những bước nhỏ." data-en="Better English starts with tiny steps.">Tiếng Anh tốt hơn, bắt đầu từ những bước nhỏ.</h1><p data-vi="Luyện từ vựng, ngữ pháp và kỹ năng viết theo từng cấp độ. Học vừa sức, tiến bộ từng ngày." data-en="Practice vocabulary, grammar and writing at your own level. Learn at your pace, one step at a time.">Luyện từ vựng, ngữ pháp và kỹ năng viết theo từng cấp độ. Học vừa sức, tiến bộ từng ngày.</p><button class="btn primary" onclick="startQuiz('mixed')" data-vi="Làm bài kiểm tra ngay →" data-en="Take a quick test →">Làm bài kiểm tra ngay →</button></div><div class="art"><div class="book"><div style="font-size:3rem">📚</div><b>Tiny steps,<br>big progress.</b>✧</div></div></div>
+<div class="stats"><div class="stat"><b id="testsCount">0</b><span data-vi="Bài đã hoàn thành" data-en="Tests completed">Bài đã hoàn thành</span></div><div class="stat"><b id="bestScore">—</b><span data-vi="Điểm cao nhất" data-en="Best score">Điểm cao nhất</span></div><div class="stat"><b id="wordsCount">0</b><span data-vi="Từ đã lưu" data-en="Saved words">Từ đã lưu</span></div></div>
+<section id="courses"><div class="head"><div><h2 data-vi="Chọn cấp độ của em" data-en="Choose your level">Chọn cấp độ của em</h2><p class="sub" data-vi="Có thể đổi cấp độ bất cứ lúc nào." data-en="You can change your level at any time.">Có thể đổi cấp độ bất cứ lúc nào.</p></div><select class="field" id="levelSelect" aria-label="Level"><option value="beginner">🌱 Beginner</option><option value="intermediate">🌿 Intermediate</option><option value="advanced">🌳 Advanced</option></select></div>
+<div class="cards">
+<article class="card"><div class="ico">🔤</div><h3 data-vi="Từ vựng" data-en="Vocabulary">Từ vựng</h3><p data-vi="Học từ theo chủ đề, nghĩa và câu ví dụ." data-en="Learn themed words, meanings and example sentences.">Học từ theo chủ đề, nghĩa và câu ví dụ.</p><button class="btn" onclick="startQuiz('vocab')" data-vi="Luyện từ vựng · 6 câu" data-en="Vocabulary quiz · 6 questions">Luyện từ vựng · 6 câu</button></article>
+<article class="card"><div class="ico">🧩</div><h3 data-vi="Ngữ pháp" data-en="Grammar">Ngữ pháp</h3><p data-vi="Củng cố cấu trúc câu và cách dùng thì." data-en="Build sentence structure and use tenses.">Củng cố cấu trúc câu và cách dùng thì.</p><button class="btn" onclick="startQuiz('grammar')" data-vi="Luyện ngữ pháp · 6 câu" data-en="Grammar quiz · 6 questions">Luyện ngữ pháp · 6 câu</button></article>
+<article class="card"><div class="ico">🌼</div><h3 data-vi="Tổng hợp" data-en="Mixed practice">Tổng hợp</h3><p data-vi="Kết hợp từ vựng và ngữ pháp ở cấp độ đã chọn." data-en="Combine vocabulary and grammar at your chosen level.">Kết hợp từ vựng và ngữ pháp ở cấp độ đã chọn.</p><button class="btn" onclick="startQuiz('mixed')" data-vi="Kiểm tra tổng hợp · 6 câu" data-en="Mixed quiz · 6 questions">Kiểm tra tổng hợp · 6 câu</button></article>
+</div></section>
+<section id="quizSection" class="hidden"><div class="head"><div><h2 data-vi="Góc luyện tập" data-en="Practice room">Góc luyện tập</h2><p class="sub" id="quizSubtitle"></p></div><button class="pill" onclick="closeSection('quizSection')" data-vi="Đóng ✕" data-en="Close ✕">Đóng ✕</button></div><div class="panel" id="quizPanel"><div class="row" style="justify-content:space-between"><b id="questionCount">Câu 1/6</b><span id="liveScore">0 điểm</span></div><div class="progress"><span id="progressBar"></span></div><p class="question" id="questionText"></p><div class="answers" id="answers"></div><div id="explanation" class="explain hidden"></div><div class="actions"><span id="feedback" class="sub" aria-live="polite"></span><button class="btn primary" id="nextBtn" disabled data-vi="Kiểm tra đáp án" data-en="Check answer">Kiểm tra đáp án</button></div></div><div class="panel result hidden" id="resultPanel"><div style="font-size:2.4rem">🎉</div><h2 data-vi="Em đã hoàn thành!" data-en="You did it!">Em đã hoàn thành!</h2><div class="score" id="finalScore">0/6</div><p id="resultMessage"></p><button class="btn primary" onclick="startQuiz(currentType)" data-vi="Làm lại bài này" data-en="Try again">Làm lại bài này</button> <button class="btn" onclick="closeSection('quizSection')" data-vi="Về trang chủ" data-en="Back home">Về trang chủ</button></div></section>
+<section id="vocabulary"><div class="head"><div><h2 data-vi="Ngân hàng từ vựng" data-en="Vocabulary bank">Ngân hàng từ vựng</h2><p class="sub" data-vi="Tìm kiếm, học nghĩa và lưu từ muốn ôn lại." data-en="Search, learn meanings and save words to review.">Tìm kiếm, học nghĩa và lưu từ muốn ôn lại.</p></div></div><div class="toolbar"><input class="field" id="wordSearch" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt…"><select class="field" id="wordTopic"><option value="all">Tất cả chủ đề</option><option value="daily">Đời sống</option><option value="school">Trường học</option><option value="feelings">Cảm xúc</option><option value="ideas">Ý tưởng</option></select><select class="field" id="wordLevel"><option value="all">Mọi cấp độ</option><option value="beginner">Beginner</option><option value="intermediate">Intermediate</option><option value="advanced">Advanced</option></select></div><div class="word-grid" id="wordGrid"></div></section>
+<section id="writing"><div class="head"><div><h2 data-vi="Góc luyện viết tiếng Anh" data-en="English writing studio">Góc luyện viết tiếng Anh</h2><p class="sub" data-vi="Chọn đề, viết đoạn văn và tự kiểm tra bài của mình." data-en="Choose a prompt, write a paragraph and review your work.">Chọn đề, viết đoạn văn và tự kiểm tra bài của mình.</p></div></div><div class="writing-grid"><div class="panel"><label for="promptSelect"><b data-vi="Chọn đề bài" data-en="Choose a prompt">Chọn đề bài</b></label><select id="promptSelect" class="field" style="width:100%;margin:8px 0"></select><div class="hint"><b data-vi="Yêu cầu" data-en="Task">Yêu cầu</b><p id="promptText" style="margin:5px 0"></p><div class="notice" id="promptGuide"></div></div><label for="essay"><b data-vi="Bài viết của em" data-en="Your writing">Bài viết của em</b></label><textarea id="essay" class="writing-area" placeholder="Write your paragraph here…"></textarea><div class="row" style="justify-content:space-between;margin-top:8px"><span class="notice"><span id="wordCount">0</span> <span data-vi="từ" data-en="words">từ</span></span><button class="btn primary" id="saveDraft" data-vi="Lưu bản nháp" data-en="Save draft">Lưu bản nháp</button></div><p class="notice" id="saveStatus" aria-live="polite"></p></div><div class="panel"><b data-vi="Checklist tự sửa bài" data-en="Self-edit checklist">Checklist tự sửa bài</b><p class="notice" data-vi="Đọc lại bài và đánh dấu sau khi đã kiểm tra." data-en="Read your writing and tick each item after checking.">Đọc lại bài và đánh dấu sau khi đã kiểm tra.</p><div class="checklist"><label><input type="checkbox"> <span data-vi="Bài viết trả lời đúng đề bài." data-en="My writing answers the prompt.">Bài viết trả lời đúng đề bài.</span></label><label><input type="checkbox"> <span data-vi="Có câu mở đầu và câu kết." data-en="I have an opening and a conclusion.">Có câu mở đầu và câu kết.</span></label><label><input type="checkbox"> <span data-vi="Mỗi câu có chủ ngữ và động từ." data-en="Each sentence has a subject and a verb.">Mỗi câu có chủ ngữ và động từ.</span></label><label><input type="checkbox"> <span data-vi="Đã kiểm tra thì và sự hòa hợp chủ-vị." data-en="I checked tenses and subject-verb agreement.">Đã kiểm tra thì và sự hòa hợp chủ-vị.</span></label><label><input type="checkbox"> <span data-vi="Đã kiểm tra chính tả, viết hoa và dấu câu." data-en="I checked spelling, capitalization and punctuation.">Đã kiểm tra chính tả, viết hoa và dấu câu.</span></label><label><input type="checkbox"> <span data-vi="Đã dùng từ nối phù hợp." data-en="I used suitable linking words.">Đã dùng từ nối phù hợp.</span></label></div><div class="hint"><b data-vi="Mẹo nhỏ" data-en="A small tip">Mẹo nhỏ</b><p class="notice" data-vi="Hãy viết câu đơn rõ nghĩa trước, sau đó mới thử dùng câu phức. TinyTest chưa tự chấm ngữ pháp; checklist giúp em tự rà soát." data-en="Write clear simple sentences first, then try complex ones. TinyTest does not automatically grade grammar; use the checklist to review your work.">Hãy viết câu đơn rõ nghĩa trước, sau đó mới thử dùng câu phức. TinyTest chưa tự chấm ngữ pháp; checklist giúp em tự rà soát.</p></div></div></div></section>
+</main><footer><span>© <span id="year"></span> TinyTest · Learn at your own pace.</span><span data-vi="Phiên bản học tập miễn phí · Tiến bộ từng ngày" data-en="Free learning version · Make progress every day">Phiên bản học tập miễn phí · Tiến bộ từng ngày</span></footer></div>
 <script>
-const bank = {
-  vocab: [
-    {q:"What is the meaning of “apple”?",opts:["Quả táo","Quả cam","Quả chuối","Quả nho"],a:0,e:"Apple nghĩa là quả táo."},
-    {q:"Choose the word for “trường học”.",opts:["Hospital","School","Market","Kitchen"],a:1,e:"School nghĩa là trường học."},
-    {q:"“Beautiful” means…",opts:["Buồn","Nhanh","Xinh đẹp","Đắt"],a:2,e:"Beautiful nghĩa là xinh đẹp."},
-    {q:"Which word means “nước”?",opts:["Bread","Water","Rice","Milk"],a:1,e:"Water nghĩa là nước."},
-    {q:"Choose the opposite of “big”.",opts:["Small","Tall","Long","Short"],a:0,e:"Small là nhỏ, trái nghĩa với big (to/lớn)."}
-  ],
-  grammar: [
-    {q:"I ___ a student.",opts:["am","is","are","be"],a:0,e:"Với chủ ngữ I, ta dùng am."},
-    {q:"She ___ to school every day.",opts:["go","goes","going","gone"],a:1,e:"Hiện tại đơn: She + động từ thêm -s/-es."},
-    {q:"They ___ happy.",opts:["is","am","are","be"],a:2,e:"Với chủ ngữ số nhiều They, ta dùng are."},
-    {q:"Choose the correct sentence.",opts:["He like music.","He likes music.","He liking music.","He is like music."],a:1,e:"He là ngôi thứ ba số ít nên động từ like thêm -s."},
-    {q:"There ___ two books on the table.",opts:["is","am","are","be"],a:2,e:"Two books là số nhiều, dùng there are."}
-  ],
-  mixed: [
-    {q:"What does “morning” mean?",opts:["Buổi tối","Buổi sáng","Buổi chiều","Nửa đêm"],a:1,e:"Morning nghĩa là buổi sáng."},
-    {q:"My brother ___ 12 years old.",opts:["am","are","is","be"],a:2,e:"My brother là chủ ngữ số ít, dùng is."},
-    {q:"Choose the word for “con mèo”.",opts:["Dog","Bird","Fish","Cat"],a:3,e:"Cat nghĩa là con mèo."},
-    {q:"We ___ English on Mondays.",opts:["study","studies","studying","is study"],a:0,e:"We đi với động từ nguyên mẫu trong hiện tại đơn."},
-    {q:"“Thank you” means…",opts:["Xin lỗi","Cảm ơn","Tạm biệt","Xin chào"],a:1,e:"Thank you nghĩa là cảm ơn."}
-  ]
-};
-let currentType="mixed", questions=[], index=0, score=0, chosen=null, checked=false, lang="vi";
-const $=id=>document.getElementById(id);
-function t(vi,en){return lang==="vi"?vi:en}
-function updateStats(){
- const data=JSON.parse(localStorage.getItem("tinytest_stats")||'{"tests":0,"best":0}');
- $("testsCount").textContent=data.tests; $("bestScore").textContent=data.tests?data.best+"/5":"—";
-}
-function startQuiz(type){
- currentType=type; questions=bank[type]; index=0; score=0; chosen=null; checked=false;
- $("quizSection").classList.remove("hidden"); $("quizPanel").classList.remove("hidden"); $("resultPanel").classList.add("hidden");
- $("quizSubtitle").textContent=({vocab:t("Từ vựng cơ bản","Basic vocabulary"),grammar:t("Ngữ pháp cơ bản","Basic grammar"),mixed:t("Kiểm tra tổng hợp","Mixed practice")})[type];
- $("quizSection").scrollIntoView({behavior:"smooth"}); renderQuestion();
-}
-function renderQuestion(){
- const q=questions[index]; chosen=null; checked=false;
- $("questionCount").textContent=t(`Câu ${index+1}/${questions.length}`,`Question ${index+1}/${questions.length}`);
- $("liveScore").textContent=t(`${score} điểm`,`${score} points`);
- $("progressBar").style.width=(index/questions.length*100)+"%";
- $("questionText").textContent=q.q; $("answers").innerHTML="";
- q.opts.forEach((option,i)=>{
-   const b=document.createElement("button"); b.className="answer"; b.textContent=String.fromCharCode(65+i)+". "+option;
-   b.onclick=()=>{if(checked)return;chosen=i;document.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));b.classList.add("selected");$("nextBtn").disabled=false;};
-   $("answers").appendChild(b);
- });
- $("explanation").classList.add("hidden"); $("feedback").textContent="";
- $("nextBtn").textContent=t("Kiểm tra đáp án","Check answer"); $("nextBtn").disabled=true;
- $("nextBtn").onclick=advance;
-}
-function advance(){
- if(!checked){
-   if(chosen===null)return; checked=true; const q=questions[index]; const buttons=[...document.querySelectorAll(".answer")];
-   buttons[q.a].classList.add("correct");
-   if(chosen===q.a){score++;$("feedback").textContent=t("Chính xác! ✨","Correct! ✨");}
-   else{buttons[chosen].classList.add("wrong");$("feedback").textContent=t("Chưa đúng, cố lên nhé!","Not quite — keep going!");}
-   $("explanation").textContent=t("Giải thích: "+q.e,"Explanation: "+q.e); $("explanation").classList.remove("hidden");
-   $("liveScore").textContent=t(`${score} điểm`,`${score} points`);
-   $("nextBtn").textContent=index===questions.length-1?t("Xem kết quả","See results"):t("Câu tiếp theo →","Next question →");
- }else{
-   index++; if(index<questions.length)renderQuestion(); else showResult();
- }
-}
-function showResult(){
- $("quizPanel").classList.add("hidden"); $("resultPanel").classList.remove("hidden");
- $("progressBar").style.width="100%"; $("finalScore").textContent=score+"/"+questions.length;
- $("resultMessage").textContent=score>=4?t("Rất tốt! Em đang tiến bộ đấy.","Great work! You're making progress."):score>=2?t("Khá lắm! Ôn lại phần giải thích rồi thử lại nhé.","Good effort! Review the explanations and try again."):t("Đừng nản nhé. Học từng chút một sẽ tạo nên khác biệt.","Don't give up. Small steps make a difference.");
- const data=JSON.parse(localStorage.getItem("tinytest_stats")||'{"tests":0,"best":0}');data.tests++;data.best=Math.max(data.best,score);localStorage.setItem("tinytest_stats",JSON.stringify(data));updateStats();
-}
-function closeQuiz(){$("quizSection").classList.add("hidden");$("courses").scrollIntoView({behavior:"smooth"});}
-function setLang(next){
- lang=next;document.documentElement.lang=lang;
- document.querySelectorAll("[data-vi]").forEach(el=>el.textContent=el.dataset[lang]);
- $("langBtn").textContent=lang==="vi"?"EN":"VI";
- $("levelPill").textContent=lang==="vi"?"🌱 Cơ bản":"🌱 Beginner";
- if(!$("quizSection").classList.contains("hidden")&&!$("quizPanel").classList.contains("hidden"))renderQuestion();
-}
-$("langBtn").onclick=()=>setLang(lang==="vi"?"en":"vi");
-$("year").textContent=new Date().getFullYear();updateStats();
-</script>
-</body>
-</html>
+const bank={
+beginner:{
+vocab:[
+{q:'What does “usually” mean?',o:['Hiếm khi','Thường xuyên','Không bao giờ','Ngay lập tức'],a:1,e:'Usually = thường xuyên / thường lệ.'},
+{q:'Choose the word for “bữa sáng”.',o:['Dinner','Lunch','Breakfast','Snack'],a:2,e:'Breakfast nghĩa là bữa sáng.'},
+{q:'A place where students learn is a…',o:['School','Station','Farm','Bank'],a:0,e:'School là trường học.'},
+{q:'“Friendly” means…',o:['Thân thiện','Tức giận','Mệt mỏi','Ồn ào'],a:0,e:'Friendly = thân thiện, hòa đồng.'},
+{q:'Choose the opposite of “expensive”.',o:['Beautiful','Cheap','Useful','Modern'],a:1,e:'Cheap = rẻ, trái nghĩa với expensive.'},
+{q:'What is the plural of “child”?',o:['Childs','Childes','Children','Childrens'],a:2,e:'Children là dạng số nhiều bất quy tắc của child.'}],
+grammar:[
+{q:'My sister ___ a student.',o:['am','is','are','be'],a:1,e:'My sister là ngôi thứ ba số ít → is.'},
+{q:'They ___ football every Sunday.',o:['plays','playing','play','is play'],a:2,e:'They + động từ nguyên mẫu ở hiện tại đơn.'},
+{q:'There ___ an orange on the table.',o:['are','is','am','be'],a:1,e:'An orange là danh từ số ít → there is.'},
+{q:'He doesn’t ___ coffee.',o:['likes','liking','like','liked'],a:2,e:'Sau doesn’t dùng động từ nguyên mẫu.'},
+{q:'I ___ TV now.',o:['watch','watches','am watching','watched'],a:2,e:'Now thường đi với hiện tại tiếp diễn: am + V-ing.'},
+{q:'Choose the correct sentence.',o:['She can sings.','She cans sing.','She can sing.','She can to sing.'],a:2,e:'Sau can dùng động từ nguyên mẫu không to.'}],
+mixed:[
+{q:'“Quiet” means…',o:['Yên tĩnh','Đắt đỏ','Đói bụng','Nguy hiểm'],a:0,e:'Quiet = yên tĩnh.'},
+{q:'We ___ English at the moment.',o:['study','studies','are studying','studied'],a:2,e:'At the moment → hiện tại tiếp diễn.'},
+{q:'Choose the correct phrase.',o:['A advice','An advice','Some advice','Many advice'],a:2,e:'Advice là danh từ không đếm được: some advice.'},
+{q:'What is the past of “go”?',o:['Goed','Went','Gone','Going'],a:1,e:'Go → went (quá khứ đơn).'},
+{q:'She is interested ___ music.',o:['on','at','in','for'],a:2,e:'Cụm từ: be interested in something.'},
+{q:'If it rains, we ___ at home.',o:['stay','stayed','stays','staying'],a:0,e:'Câu điều kiện loại 1: If + hiện tại đơn, will + V; mệnh đề chính có thể dùng will stay. Trong đáp án hiện tại, câu đúng tự nhiên nhất nên là “we will stay”.',fix:['stay','will stay','stays','staying'],fa:1}]
+},
+intermediate:{
+vocab:[
+{q:'“Reliable” is closest in meaning to…',o:['Trustworthy','Careless','Ordinary','Nervous'],a:0,e:'Reliable = đáng tin cậy; gần nghĩa với trustworthy.'},
+{q:'What does “to postpone” mean?',o:['Hủy bỏ','Trì hoãn','Hoàn thành','Đề xuất'],a:1,e:'Postpone = hoãn lại sang thời điểm sau.'},
+{q:'Choose the opposite of “generous”.',o:['Kind','Selfish','Patient','Honest'],a:1,e:'Selfish = ích kỷ, trái nghĩa với generous.'},
+{q:'“Environment” refers to…',o:['The natural world around us','A school subject only','A type of building','A personal opinion'],a:0,e:'Environment = môi trường xung quanh.'},
+{q:'“To improve” means…',o:['Làm xấu đi','Cải thiện','Bỏ qua','So sánh'],a:1,e:'Improve = cải thiện, làm tốt hơn.'},
+{q:'A “solution” is…',o:['A problem','An answer to a problem','A question','A warning'],a:1,e:'Solution = giải pháp.'}],
+grammar:[
+{q:'By the time we arrived, the film ___.',o:['starts','has started','had started','was starting'],a:2,e:'Một hành động xảy ra trước một mốc quá khứ → quá khứ hoàn thành.'},
+{q:'If I ___ more time, I would learn another language.',o:['have','had','will have','am having'],a:1,e:'Câu điều kiện loại 2: If + quá khứ đơn, would + V.'},
+{q:'The new library ___ next month.',o:['opens','will be opened','opened','has opening'],a:1,e:'Thư viện được mở → bị động tương lai: will be + V3.'},
+{q:'She asked me where I ___.',o:['live','lived','do live','am living'],a:1,e:'Câu tường thuật lùi thì: live → lived.'},
+{q:'Neither Tom nor his friends ___ ready.',o:['is','are','was','be'],a:1,e:'Neither…nor: động từ thường hòa hợp với chủ ngữ gần nhất (friends).'},
+{q:'I wish I ___ how to play the piano.',o:['know','knew','will know','have known'],a:1,e:'Wish diễn tả điều trái hiện tại: wish + quá khứ đơn.'}],
+mixed:[
+{q:'Choose the best connector: “It was raining; ___, we went hiking.”',o:['however','because','therefore','unless'],a:0,e:'However diễn tả sự tương phản.'},
+{q:'The report ___ by the team yesterday.',o:['completed','was completed','has completing','is complete'],a:1,e:'Bị động quá khứ đơn: was/were + V3.'},
+{q:'“Significant” is closest to…',o:['Unimportant','Considerable','Tiny','Unusual'],a:1,e:'Significant = đáng kể, quan trọng; considerable = đáng kể.'},
+{q:'She has worked here ___ 2022.',o:['for','since','during','from'],a:1,e:'Since + mốc thời gian.'},
+{q:'If they had left earlier, they ___ the train.',o:['would catch','will catch','would have caught','caught'],a:2,e:'Điều kiện loại 3: If + had V3, would have V3.'},
+{q:'Choose the grammatically correct sentence.',o:['Despite of the rain, we played.','Despite the rain, we played.','Although the rain, we played.','In spite the rain, we played.'],a:1,e:'Despite + danh từ/cụm danh từ; không dùng “of” sau despite.'}]
+},
+advanced:{
+vocab:[
+{q:'“Ambiguous” means…',o:['Having more than one possible meaning','Very easy to understand','Extremely expensive','Completely reliable'],a:0,e:'Ambiguous = mơ hồ, có thể được hiểu theo nhiều cách.'},
+{q:'Choose the closest meaning of “mitigate”.',o:['Worsen','Reduce the severity of','Ignore','Predict'],a:1,e:'Mitigate = làm giảm mức độ nghiêm trọng.'},
+{q:'A “plausible” explanation is…',o:['Believable','Impossible','Offensive','Unrelated'],a:0,e:'Plausible = có vẻ hợp lý, đáng tin.'},
+{q:'“Inevitable” is closest to…',o:['Avoidable','Uncertain','Unavoidable','Temporary'],a:2,e:'Inevitable = không thể tránh khỏi.'},
+{q:'“To scrutinize” means to…',o:['Examine very carefully','Forget completely','Praise publicly','Change suddenly'],a:0,e:'Scrutinize = xem xét kỹ lưỡng.'},
+{q:'“Resilient” describes someone who…',o:['Recovers after difficulties','Avoids all responsibility','Changes opinions constantly','Never makes plans'],a:0,e:'Resilient = kiên cường, có khả năng phục hồi sau khó khăn.'}],
+grammar:[
+{q:'Rarely ___ such a thoughtful response.',o:['I have heard','have I heard','I heard','heard I'],a:1,e:'Rarely đứng đầu câu → đảo ngữ: auxiliary + subject + verb.'},
+{q:'Had I known about the delay, I ___ earlier.',o:['would leave','will leave','would have left','left'],a:2,e:'Đảo ngữ điều kiện loại 3: Had I known = If I had known.'},
+{q:'The proposal, ___ last week, has been approved.',o:['submitting','submitted','was submitted','submit'],a:1,e:'Rút gọn mệnh đề quan hệ bị động: proposal submitted last week.'},
+{q:'No sooner ___ than the lights went out.',o:['we arrived','had we arrived','we had arrived','did we arrive'],a:1,e:'No sooner đứng đầu → đảo ngữ với past perfect: had + S + V3.'},
+{q:'It is essential that every applicant ___ the form.',o:['completes','complete','completed','will complete'],a:1,e:'Sau essential that dùng subjunctive: động từ nguyên mẫu.'},
+{q:'The data ___ carefully before a conclusion is drawn.',o:['must analyze','must be analyzed','must have analyzing','must analyzed'],a:1,e:'Dữ liệu cần được phân tích → modal + be + V3.'}],
+mixed:[
+{q:'The findings are preliminary; ___, they should be interpreted cautiously.',o:['nevertheless','therefore','similarly','otherwise'],a:1,e:'Therefore thể hiện kết quả hợp lý: vì là kết quả sơ bộ nên cần diễn giải thận trọng.'},
+{q:'“To substantiate a claim” means to…',o:['Support it with evidence','Withdraw it immediately','Make it less clear','Repeat it loudly'],a:0,e:'Substantiate = chứng minh/củng cố bằng bằng chứng.'},
+{q:'Were the policy ___, its effects would be far-reaching.',o:['to change','changed','changing','has changed'],a:0,e:'Đảo ngữ điều kiện giả định: Were + S + to V.'},
+{q:'The author’s tone is best described as cautiously ___.',o:['optimistic','optimism','optimist','optimistically'],a:0,e:'Sau cautiously cần tính từ: cautiously optimistic.'},
+{q:'Not until the final chapter ___ the central mystery.',o:['the reader understands','does the reader understand','the reader understood','understands the reader'],a:1,e:'Not until đầu câu → đảo ngữ ở mệnh đề chính.'},
+{q:'Choose the most precise sentence.',o:['The results prove everything.','The results may suggest a possible link.','The results are always true.','The results do a thing.'],a:1,e:'Cách diễn đạt thận trọng, chính xác hơn khi bằng chứng chưa tuyệt đối.'}]
+}};
+const words=[
+['apple','quả táo','I eat an apple every day.','daily','beginner'],['usually','thường xuyên','I usually walk to school.','daily','beginner'],['breakfast','bữa sáng','Breakfast is my favourite meal.','daily','beginner'],['friendly','thân thiện','Our new neighbour is friendly.','feelings','beginner'],['quiet','yên tĩnh','The library is quiet.','school','beginner'],['improve','cải thiện','I want to improve my English.','ideas','beginner'],['reliable','đáng tin cậy','She is a reliable friend.','feelings','intermediate'],['postpone','trì hoãn','We had to postpone the meeting.','school','intermediate'],['environment','môi trường','We should protect the environment.','ideas','intermediate'],['solution','giải pháp','We need a practical solution.','ideas','intermediate'],['generous','hào phóng','It was generous of him to help.','feelings','intermediate'],['significant','đáng kể','The project made significant progress.','ideas','intermediate'],['ambiguous','mơ hồ','The instruction was ambiguous.','ideas','advanced'],['mitigate','giảm nhẹ','Trees can mitigate the effects of heat.','ideas','advanced'],['plausible','hợp lý','That sounds like a plausible explanation.','ideas','advanced'],['inevitable','không thể tránh khỏi','Change is sometimes inevitable.','ideas','advanced'],['scrutinize','xem xét kỹ','Researchers scrutinize the evidence.','school','advanced'],['resilient','kiên cường','A resilient person learns from setbacks.','feelings','advanced'],['borrow','mượn','May I borrow your pen?','school','beginner'],['careful','cẩn thận','Be careful when crossing the road.','daily','beginner'],['crowded','đông đúc','The bus is crowded today.','daily','intermediate'],['achievement','thành tựu','Finishing the project was an achievement.','school','intermediate'],['perspective','góc nhìn','Try to see it from her perspective.','ideas','advanced'],['substantiate','chứng minh','The writer substantiated the claim with data.','school','advanced']];
+const prompts=[
+{title:'My daily routine',vi:'Viết 80–100 từ về một ngày thường của em. Dùng thì hiện tại đơn và các từ nối như first, then, finally.',en:'Write 80–100 words about a typical day. Use the present simple and connectors such as first, then and finally.',guide:'Gợi ý: morning routine → school/study → evening activities → feeling.'},
+{title:'A person I admire',vi:'Viết 100–120 từ về một người em ngưỡng mộ. Nêu lý do và một ví dụ cụ thể.',en:'Write 100–120 words about a person you admire. Explain why and give one specific example.',guide:'Gợi ý: giới thiệu người đó → phẩm chất → ví dụ → điều em học được.'},
+{title:'The advantages of learning English',vi:'Viết 120–150 từ về lợi ích của việc học tiếng Anh. Dùng ít nhất 2 từ nối.',en:'Write 120–150 words about the advantages of learning English. Use at least two linking words.',guide:'Gợi ý: mở đoạn → học tập/giao tiếp/cơ hội → kết luận.'},
+{title:'A problem in my community',vi:'Viết 120–150 từ về một vấn đề trong cộng đồng và đề xuất hai giải pháp.',en:'Write 120–150 words about an issue in your community and suggest two solutions.',guide:'Gợi ý: nêu vấn đề → nguyên nhân/tác động → hai giải pháp → kết luận.'},
+{title:'Technology: helpful or harmful?',vi:'Viết 150–180 từ trình bày quan điểm cân bằng về công nghệ trong cuộc sống.',en:'Write 150–180 words presenting a balanced view of technology in daily life.',guide:'Gợi ý: nêu quan điểm → lợi ích → hạn chế → cách sử dụng hợp lý.'},
+{title:'Should schools give students more project work?',vi:'Viết 180–220 từ nêu quan điểm, lập luận và ví dụ. Thử dùng câu phức và từ nối trang trọng.',en:'Write 180–220 words expressing an opinion with arguments and examples. Try complex sentences and formal connectors.',guide:'Gợi ý: thesis → luận điểm 1 + ví dụ → luận điểm 2/ý kiến đối lập → kết luận.'}
+];
+let level='beginner',type='mixed',qs=[],idx=0,score=0,choice=null,checked=false,lang='vi';
+const $=id=>document.getElementById(id);const tr=(vi,en)=>lang==='vi'?vi:en;
+function stats(){let d=JSON.parse(localStorage.getItem('tinytest_stats')||'{"tests":0,"best":0}');$('testsCount').textContent=d.tests;$('bestScore').textContent=d.tests?d.best+'/6':'—';$('wordsCount').textContent=Object.keys(JSON.parse(localStorage.getItem('tinytest_saved_words')||'{}')).length}
+function startQuiz(t){type=t;qs=bank[level][type].map(q=>({...q,o:q.fix||q.o,a:q.fa??q.a}));idx=0;score=0;$('quizSection').classList.remove('hidden');$('quizPanel').classList.remove('hidden');$('resultPanel').classList.add('hidden');$('quizSubtitle').textContent=levelLabel()+' · '+({vocab:tr('Từ vựng','Vocabulary'),grammar:tr('Ngữ pháp','Grammar'),mixed:tr('Tổng hợp','Mixed practice')}[type]);$('quizSection').scrollIntoView({behavior:'smooth'});renderQ()}
+function levelLabel(){return {beginner:'🌱 Beginner',intermediate:'🌿 Intermediate',advanced:'🌳 Advanced'}[level]}
+function renderQ(){let q=qs[idx];choice=null;checked=false;$('questionCount').textContent=tr('Câu ','Question ')+(idx+1)+'/6';$('liveScore').textContent=score+' '+tr('điểm','points');$('progressBar').style.width=(idx/6*100)+'%';$('questionText').textContent=q.q;$('answers').innerHTML='';q.o.forEach((v,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+v;b.onclick=()=>{if(checked)return;choice=i;document.querySelectorAll('.answer').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('nextBtn').disabled=false};$('answers').appendChild(b)});$('explanation').classList.add('hidden');$('feedback').textContent='';$('nextBtn').disabled=true;$('nextBtn').textContent=tr('Kiểm tra đáp án','Check answer');$('nextBtn').onclick=next}
+function next(){if(!checked){if(choice===null)return;checked=true;let q=qs[idx],bs=[...document.querySelectorAll('.answer')];bs[q.a].classList.add('correct');if(choice===q.a){score++;$('feedback').textContent=tr('Chính xác! ✨','Correct! ✨')}else{$('feedback').textContent=tr('Chưa đúng, cố lên nhé!','Not quite — keep going!');bs[choice].classList.add('wrong')}$('explanation').textContent=tr('Giải thích: '+q.e,'Explanation: '+q.e);$('explanation').classList.remove('hidden');$('liveScore').textContent=score+' '+tr('điểm','points');$('nextBtn').textContent=idx===5?tr('Xem kết quả','See results'):tr('Câu tiếp theo →','Next question →')}else{idx++;if(idx<6)renderQ();else finish()}}
+function finish(){$('quizPanel').classList.add('hidden');$('resultPanel').classList.remove('hidden');$('finalScore').textContent=score+'/6';$('resultMessage').textContent=score>=5?tr('Xuất sắc! Em nắm bài rất tốt.','Excellent work!'):score>=3?tr('Tiến bộ tốt! Ôn lại phần giải thích nhé.','Good progress! Review the explanations.'):tr('Không sao cả. Học từng chút một rồi thử lại nhé.','That is okay. Keep practising and try again.');let d=JSON.parse(localStorage.getItem('tinytest_stats')||'{"tests":0,"best":0}');d.tests++;d.best=Math.max(d.best,score);localStorage.setItem('tinytest_stats',JSON.stringify(d));stats()}
+function closeSection(id){$(id).classList.add('hidden');$('courses').scrollIntoView({behavior:'smooth'})}
+function renderWords(){let saved=JSON.parse(localStorage.getItem('tinytest_saved_words')||'{}'),s=$('wordSearch').value.toLowerCase(),topic=$('wordTopic').value,lvl=$('wordLevel').value;let list=words.filter(w=>(topic==='all'||w[3]===topic)&&(lvl==='all'||w[4]===lvl)&&(w[0].includes(s)||w[1].toLowerCase().includes(s)));$('wordGrid').innerHTML='';if(!list.length){$('wordGrid').textContent=tr('Không tìm thấy từ phù hợp.','No matching words found.');return}list.forEach(w=>{let d=document.createElement('article');d.className='word';let title=document.createElement('b');title.textContent=w[0];let meaning=document.createElement('div');meaning.className='meaning';meaning.textContent=w[1];let ex=document.createElement('small');ex.textContent=w[2];let btn=document.createElement('button');btn.className='btn';btn.style.marginTop='9px';btn.textContent=saved[w[0]]?tr('★ Đã lưu','★ Saved'):tr('☆ Lưu từ','☆ Save word');btn.onclick=()=>{let x=JSON.parse(localStorage.getItem('tinytest_saved_words')||'{}');if(x[w[0]])delete x[w[0]];else x[w[0]]=true;localStorage.setItem('tinytest_saved_words',JSON.stringify(x));renderWords();stats()};d.append(title,meaning,ex,btn);$('wordGrid').append(d)})}
+function initWriting(){let saved=localStorage.getItem('tinytest_draft')||'';$('essay').value=saved;prompts.forEach((p,i)=>{let o=document.createElement('option');o.value=i;o.textContent=p.title;$('promptSelect').append(o)});showPrompt();countWords()}
+function showPrompt(){let p=prompts[+$('promptSelect').value||0];$('promptText').textContent=tr(p.vi,p.en);$('promptGuide').textContent=p.guide}
+function countWords(){let n=$('essay').value.trim()?$('essay').value.trim().split(/\s+/).length:0;$('wordCount').textContent=n}
+$('levelSelect').onchange=e=>{level=e.target.value;$('levelBadge').textContent=levelLabel();};$('langBtn').onclick=()=>{lang=lang==='vi'?'en':'vi';document.documentElement.lang=lang;document.querySelectorAll('[data-vi]').forEach(e=>e.textContent=e.dataset[lang]);$('langBtn').textContent=lang==='vi'?'EN':'VI';$('levelBadge').textContent=levelLabel();showPrompt();renderWords();if(!$('quizSection').classList.contains('hidden')&&!$('quizPanel').classList.contains('hidden'))renderQ()};
+$('wordSearch').oninput=renderWords;$('wordTopic').onchange=renderWords;$('wordLevel').onchange=renderWords;$('promptSelect').onchange=showPrompt;$('essay').oninput=countWords;$('saveDraft').onclick=()=>{localStorage.setItem('tinytest_draft',$('essay').value);$('saveStatus').textContent=tr('Đã lưu bản nháp trên thiết bị này.','Draft saved on this device.')};
+$('year').textContent=new Date().getFullYear();stats();renderWords();initWriting();
+</script></body></html>
