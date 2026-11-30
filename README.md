@@ -1,18 +1,21 @@
 # TinyTest
 
-TinyTest is a small bilingual (Vietnamese / English) English-practice website for beginners.
+A free, responsive English-learning website with a soft pastel green and white design.
 
-## Features
+## Learning features
 
-- Switch between Vietnamese and English
-- Three short quiz categories: vocabulary, grammar, and mixed practice
-- Instant answer feedback and explanations
-- Saves completed-test count and best score in the browser using localStorage
-- Responsive pastel green and white design
+- Vietnamese / English interface toggle
+- Three learning levels: Beginner, Intermediate and Advanced
+- Separate vocabulary, grammar and mixed quizzes at each level
+- Six questions per quiz, with instant feedback and explanations
+- Vocabulary bank with search, topic and level filters, example sentences, and saved words
+- English writing studio with prompts from short paragraphs to longer opinion writing
+- Word counter, self-edit checklist, and a locally saved writing draft
+- Local progress statistics (completed quizzes, best score, saved vocabulary)
 
 ## Run locally
 
-Open `index.html` in a modern web browser. No build step or dependencies are required.
+Open `index.html` in a modern browser. No build step or external dependencies are required.
 
 ## Publish with GitHub Pages
 
@@ -20,8 +23,8 @@ Open `index.html` in a modern web browser. No build step or dependencies are req
 2. Go to **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select branch **main** and folder **/(root)**, then save.
-5. Wait for GitHub Pages to publish the site. The public URL will appear on the Pages settings screen.
+5. Wait for GitHub Pages to publish the site.
 
-## Notes
+## Privacy and limitations
 
-This MVP is a static front-end demo. Quiz progress is stored only in the current browser; it does not yet have user accounts, a database, or cross-device synchronization.
+This is a static front-end learning tool. Quiz statistics, saved words and the writing draft are stored in the browser on the current device using localStorage. There are no user accounts, cloud sync, server-side grading, or AI writing feedback. The writing checklist is a self-review aid, not an automatic assessment.
