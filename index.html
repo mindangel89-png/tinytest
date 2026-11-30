@@ -200,6 +200,35 @@ function renderQ(){let q=qs[idx];choice=null;checked=false;$('questionCount').te
 function next(){if(!checked){if(choice===null)return;checked=true;let q=qs[idx],bs=[...document.querySelectorAll('.answer')];bs[q.a].classList.add('correct');if(choice===q.a){score++;$('feedback').textContent=tr('Chính xác! ✨','Correct! ✨')}else{$('feedback').textContent=tr('Chưa đúng, cố lên nhé!','Not quite — keep going!');bs[choice].classList.add('wrong')}$('explanation').textContent=tr('Giải thích: '+q.e,'Explanation: '+q.e);$('explanation').classList.remove('hidden');$('liveScore').textContent=score+' '+tr('điểm','points');$('nextBtn').textContent=idx===qs.length-1?tr('Xem kết quả','See results'):tr('Câu tiếp theo →','Next question →')}else{idx++;if(idx<qs.length)renderQ();else finish()}}
 function finish(){$('quizPanel').classList.add('hidden');$('resultPanel').classList.remove('hidden');$('finalScore').textContent=score+'/'+qs.length;$('resultMessage').textContent=score>=5?tr('Xuất sắc! Em nắm bài rất tốt.','Excellent work!'):score>=3?tr('Tiến bộ tốt! Ôn lại phần giải thích nhé.','Good progress! Review the explanations.'):tr('Không sao cả. Học từng chút một rồi thử lại nhé.','That is okay. Keep practising and try again.');let d=JSON.parse(localStorage.getItem('tinytest_stats')||'{"tests":0,"best":0}');d.tests++;d.best=Math.max(d.best,score);localStorage.setItem('tinytest_stats',JSON.stringify(d));stats()}
 function closeSection(id){$(id).classList.add('hidden');$('courses').scrollIntoView({behavior:'smooth'})}
+let builderCurrent=null,builderDone=0;
+function builderSaved(){return JSON.parse(localStorage.getItem('tinytest_saved_words')||'{}')}
+function builderReview(){return JSON.parse(localStorage.getItem('tinytest_review_words')||'{}')}
+function builderNormalize(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim()}
+function nextBuilderWord(){
+ const saved=builderSaved(),review=builderReview();
+ const pool=words.filter(w=>w[4]===level&&!saved[w[0]]&&!review[w[0]]);
+ const fallback=words.filter(w=>w[4]===level&&!saved[w[0]]);
+ const choices=pool.length?pool:fallback;
+ if(!choices.length){$('builderWord').textContent='🎉';$('builderAnswer').disabled=true;$('builderCheck').disabled=true;$('builderFeedback').className='builder-feedback good';$('builderFeedback').textContent='Em đã học hết từ ở cấp độ này trong danh sách hiện tại!';return}
+ builderCurrent=choices[Math.floor(Math.random()*choices.length)];
+ $('builderWord').textContent=builderCurrent[0];$('builderAnswer').value='';$('builderAnswer').disabled=false;$('builderCheck').disabled=false;$('builderFeedback').className='';$('builderFeedback').textContent='';
+ $('builderLevel').textContent=levelLabel();$('builderProgress').textContent=Object.keys(saved).length+' từ đã vào ngân hàng';
+}
+function checkBuilderAnswer(){
+ if(!builderCurrent)return;
+ const answer=builderNormalize($('builderAnswer').value),meaning=builderNormalize(builderCurrent[1]);
+ if(!answer){$('builderFeedback').className='builder-feedback bad';$('builderFeedback').textContent='Em hãy nhập nghĩa tiếng Việt trước nhé.';return}
+ if(answer===meaning){
+  const saved=builderSaved();saved[builderCurrent[0]]=true;localStorage.setItem('tinytest_saved_words',JSON.stringify(saved));
+  const review=builderReview();delete review[builderCurrent[0]];localStorage.setItem('tinytest_review_words',JSON.stringify(review));
+  builderDone++;$('builderFeedback').className='builder-feedback good';$('builderFeedback').textContent='Chính xác! “'+builderCurrent[0]+'” nghĩa là “'+builderCurrent[1]+'”. Từ đã được thêm vào ngân hàng của em. Ví dụ: '+builderCurrent[2];
+  $('builderAnswer').disabled=true;$('builderCheck').disabled=true;stats();renderWords();
+ }else{
+  const review=builderReview();review[builderCurrent[0]]=true;localStorage.setItem('tinytest_review_words',JSON.stringify(review));
+  $('builderFeedback').className='builder-feedback bad';$('builderFeedback').textContent='Chưa chính xác rồi. Nghĩa đúng là “'+builderCurrent[1]+'”. Từ này đã được đưa vào danh sách ôn lại, chưa được thêm vào ngân hàng. Ví dụ: '+builderCurrent[2];
+  $('builderAnswer').disabled=true;$('builderCheck').disabled=true;
+ }
+}
 function renderWords(){let saved=JSON.parse(localStorage.getItem('tinytest_saved_words')||'{}'),s=$('wordSearch').value.toLowerCase(),topic=$('wordTopic').value,lvl=$('wordLevel').value;let list=words.filter(w=>saved[w[0]]&&(topic==='all'||w[3]===topic)&&(lvl==='all'||w[4]===lvl)&&(w[0].includes(s)||w[1].toLowerCase().includes(s)));$('wordGrid').innerHTML='';if(!list.length){$('wordGrid').textContent=Object.keys(saved).length?tr('Không tìm thấy từ đã lưu phù hợp.','No saved words match your search.') :tr('Ngân hàng của em đang trống. Hãy sang Vocabulary Builder, dịch đúng nghĩa rồi thêm từ nhé!','Your bank is empty. Use Vocabulary Builder to translate a word correctly before adding it!');return}list.forEach(w=>{let d=document.createElement('article');d.className='word';let title=document.createElement('b');title.textContent=w[0];let meaning=document.createElement('div');meaning.className='meaning';meaning.textContent=w[1];let ex=document.createElement('small');ex.textContent=w[2];let btn=document.createElement('button');btn.className='btn';btn.style.marginTop='9px';btn.textContent=tr('Bỏ khỏi ngân hàng','Remove from my bank');btn.onclick=()=>{let x=JSON.parse(localStorage.getItem('tinytest_saved_words')||'{}');delete x[w[0]];localStorage.setItem('tinytest_saved_words',JSON.stringify(x));renderWords();stats();nextBuilderWord()};d.append(title,meaning,ex,btn);$('wordGrid').append(d)})}
 function initWriting(){let saved=localStorage.getItem('tinytest_draft')||'';$('essay').value=saved;prompts.forEach((p,i)=>{let o=document.createElement('option');o.value=i;o.textContent=p.title;$('promptSelect').append(o)});showPrompt();countWords()}
 function showPrompt(){let p=prompts[+$('promptSelect').value||0];$('promptText').textContent=tr(p.vi,p.en);$('promptGuide').textContent=p.guide}
