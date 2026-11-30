@@ -1,0 +1,7 @@
+// Copy this file to supabase-config.js only after creating your Supabase project.
+// The anon key is designed for browser use when Row Level Security is correctly enabled.
+// NEVER put the service_role key here.
+window.TINYTEST_SUPABASE = {
+  url: "YOUR_SUPABASE_PROJECT_URL",
+  anonKey: "YOUR_SUPABASE_ANON_PUBLIC_KEY"
+};
